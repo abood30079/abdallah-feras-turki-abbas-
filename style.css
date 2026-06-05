@@ -1,0 +1,688 @@
+/* =========================================
+   ملف التنسيقات الكامل - حجوزاتي (محدث)
+   ========================================= */
+
+/* 1. إعادة تعيين أساسية */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+    color: #333;
+    direction: rtl;
+    text-align: right;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* 2. الهيدر والقائمة */
+header {
+    background-color: #fff;
+    color: #333;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #1e88a8;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #1e88a8;
+}
+
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #1e88a8;
+    border-radius: 2px;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    transition: 0.3s;
+}
+
+/* 3. المحتوى الرئيسي */
+main {
+    min-height: 70vh;
+    padding: 2rem 0;
+}
+
+.page-content {
+    padding-top: 2rem;
+}
+
+h2 {
+    color: #1e88a8;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #1e88a8;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* =========================================
+   4. الصفحة الرئيسية - Hero (محدث بالصورة)
+   ========================================= */
+.hero {
+    /* مسار الصورة الجديدة */
+    background-image: url('home-bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    color: white;
+    text-align: center;
+    padding: 7rem 0; /* زيادة المساحة لتظهر الصورة بوضوح */
+    border-radius: 0 0 20px 20px;
+    overflow: hidden;
+}
+
+/* الطبقة اللونية الشفافة فوق الصورة */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* تدرج لوني أزرق غامق لضمان وضوح النص الأبيض */
+    background: linear-gradient(135deg, rgba(13, 74, 92, 0.85), rgba(30, 136, 168, 0.75));
+    z-index: 1;
+}
+
+/* جعل المحتوى فوق الطبقة */
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* 5. الأزرار */
+.btn {
+    display: inline-block;
+    background-color: #1e88a8;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s, transform 0.2s;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #0d4a5c;
+    transform: translateY(-2px);
+}
+
+/* 6. صفحة الخدمات والبطاقات */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.service-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.service-card h3 {
+    color: #1e88a8;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.service-card h4 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.price {
+    color: #27ae60;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    display: block;
+}
+
+/* زر عرض التفاصيل */
+.btn-details {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background-color: transparent;
+    color: #1e88a8;
+    border: 2px solid #1e88a8;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-details:hover {
+    background-color: #1e88a8;
+    color: white;
+}
+
+/* 7. النافذة المنبثقة (Modal) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 8% auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 700px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-modal {
+    color: #aaa;
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+    color: #e74c3c;
+}
+
+.modal-desc {
+    color: #555;
+    line-height: 1.8;
+    margin: 15px 0;
+    font-size: 1.05rem;
+}
+
+.modal-info-grid {
+    display: flex;
+    gap: 20px;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-right: 4px solid #1e88a8;
+}
+
+.modal-info-item {
+    flex: 1;
+    font-size: 1rem;
+}
+
+.modal-includes {
+    margin-right: 20px;
+    margin-top: 10px;
+    color: #444;
+    padding-right: 0;
+}
+
+.modal-includes li {
+    margin-bottom: 10px;
+    position: relative;
+    padding-right: 25px;
+}
+
+.modal-includes li:before {
+    content: "✓";
+    color: #27ae60;
+    font-weight: bold;
+    position: absolute;
+    right: 0;
+    font-size: 1.2rem;
+}
+
+/* 8. صفحة اتصل بنا - الهيدر مع الصورة */
+.page-header {
+    background-image: url('contact-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    padding: 6rem 0;
+    text-align: center;
+    margin-bottom: 2rem;
+    border-radius: 0 0 20px 20px;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(30, 136, 168, 0.85), rgba(13, 74, 92, 0.7));
+    z-index: 1;
+}
+
+.page-header .container {
+    position: relative;
+    z-index: 2;
+}
+
+.page-header h1 {
+    color: #ffffff;
+    font-size: 3rem;
+    margin: 0;
+    font-weight: 800;
+    text-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+}
+
+.contact-info-side {
+    background: #f8f9fa;
+    padding: 2rem;
+    border-radius: 10px;
+    height: fit-content;
+}
+
+.intro-text {
+    color: #555;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 1.2rem;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.info-item:last-of-type {
+    border-bottom: none;
+}
+
+.info-item i {
+    color: #1e88a8;
+    font-size: 1.2rem;
+    width: 25px;
+    text-align: center;
+}
+
+.info-item a {
+    color: #1e88a8;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.info-item a:hover {
+    color: #0d4a5c;
+    text-decoration: underline;
+}
+
+.social-title {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #333;
+    font-size: 1.3rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.social-icon.twitter { background: #1da1f2; }
+.social-icon.youtube { background: #ff0000; }
+.social-icon.linkedin { background: #0077b5; }
+.social-icon.instagram { background: #e4405f; }
+.social-icon.facebook { background: #1877f2; }
+
+.contact-form-side {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.contact-form-side h2 {
+    color: #1e88a8;
+    margin-bottom: 2rem;
+    text-align: center;
+    border: none;
+    font-size: 2rem;
+}
+
+.contact-form .form-row,
+.booking-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.contact-form .form-group,
+.booking-form .form-group {
+    margin-bottom: 15px;
+}
+
+.contact-form label,
+.booking-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select,
+.booking-form input,
+.booking-form textarea,
+.booking-form select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #fff;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus,
+.booking-form input:focus,
+.booking-form textarea:focus,
+.booking-form select:focus {
+    outline: none;
+    border-color: #1e88a8;
+    box-shadow: 0 0 0 3px rgba(30, 136, 168, 0.1);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.btn-submit {
+    background: #1e88a8;
+    color: white;
+    border: none;
+    padding: 14px 50px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    display: block;
+    margin: 2rem auto 0;
+    font-weight: bold;
+}
+
+.btn-submit:hover {
+    background: #0d4a5c;
+    transform: translateY(-2px);
+}
+
+.form-message {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 9. صفحة من نحن */
+.about-section h3 {
+    color: #1e88a8;
+    margin: 2rem 0 1rem;
+    font-size: 1.5rem;
+}
+
+.about-section p {
+    line-height: 1.9;
+    color: #555;
+    font-size: 1.05rem;
+}
+
+.values-list {
+    list-style: none;
+    margin-right: 0;
+    margin-top: 1rem;
+}
+
+.values-list li {
+    margin-bottom: 12px;
+    padding-right: 10px;
+    line-height: 1.8;
+    color: #555;
+}
+
+.team-section {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.team-section h3 {
+    color: #1e88a8;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+}
+
+/* 10. الفوتر */
+footer {
+    background-color: #1e88a8;
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+}
+
+/* 11. التجاوب مع الشاشات الصغيرة */
+@media (max-width: 968px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .contact-info-side {
+        order: 2;
+    }
+    
+    .contact-form-side {
+        order: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: -100%;
+        background-color: #fff;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        transition: right 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .contact-form .form-row,
+    .booking-form .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .modal-info-grid {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .page-header h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-header {
+        padding: 4rem 0;
+    }
+    
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .contact-form-side {
+        padding: 1.5rem;
+    }
+    
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+
+    .modal-content {
+        margin: 15% auto;
+        padding: 20px;
+        width: 95%;
+    }
+}

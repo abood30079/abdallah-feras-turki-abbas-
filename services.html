@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا | حجوزاتي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">حجوزاتي</div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="services.html" class="active">خدماتنا</a></li>
+                    <li><a href="booking.html">حجز موعد</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        <h2>خدماتنا المتميزة</h2>
+        <p style="margin-bottom: 2rem; color: #666;">اضغط على "عرض التفاصيل" لمعرفة كل ما تقدمه الخدمة قبل الحجز.</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>🎯 استشارة أعمال استراتيجية</h3>
+                <p>جلسة فردية مع خبير لتحليل نموذج عملك ووضع خطة تطوير.</p>
+                <p class="price">150 د.أ / ساعة</p>
+                <button class="btn-details" onclick="openServiceModal('consulting')">عرض التفاصيل</button>
+            </div>
+            
+            <div class="service-card">
+                <h3>💻 ورشة عمل: أساسيات الويب</h3>
+                <p>ورشة عملية جماعية لتعلم بناء المواقع من الصفر باستخدام HTML و CSS.</p>
+                <p class="price">300 د.أ / للفرد</p>
+                <button class="btn-details" onclick="openServiceModal('workshop')">عرض التفاصيل</button>
+            </div>
+            
+            <div class="service-card">
+                <h3>🛠️ فحص وصيانة تقنية شاملة</h3>
+                <p>فحص أجهزتك وبرامجك المؤسسية وإصلاح الأعطال البرمجية والشبكية.</p>
+                <p class="price">200 د.أ</p>
+                <button class="btn-details" onclick="openServiceModal('maintenance')">عرض التفاصيل</button>
+            </div>
+
+            <div class="service-card">
+                <h3>📈 إدارة الحملات الإعلانية</h3>
+                <p>تخطيط وإدارة حملاتك على منصات التواصل الاجتماعي لتحقيق أعلى عائد.</p>
+                <p class="price">500 د.أ / حملة</p>
+                <button class="btn-details" onclick="openServiceModal('marketing')">عرض التفاصيل</button>
+            </div>
+            
+            <div class="service-card">
+                <h3>📱 استشارات تسويق إلكتروني</h3>
+                <p>استراتيجيات تسويقية مخصصة لزيادة مبيعاتك عبر الإنترنت.</p>
+                <p class="price">250 د.أ</p>
+                <button class="btn-details" onclick="openServiceModal('digitalMarketing')">عرض التفاصيل</button>
+            </div>
+            
+            <div class="service-card">
+                <h3>📱 تصميم تطبيقات جوال</h3>
+                <p>تصميم وتطوير تطبيقات جوال احترافية لأنظمة iOS و Android.</p>
+                <p class="price">400 د.أ</p>
+                <button class="btn-details" onclick="openServiceModal('appDevelopment')">عرض التفاصيل</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- النافذة المنبثقة -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeServiceModal()">&times;</span>
+            <h2 id="modalTitle">عنوان الخدمة</h2>
+            <p id="modalFullDesc" class="modal-desc">وصف الخدمة التفصيلي يظهر هنا.</p>
+            
+            <div class="modal-info-grid">
+                <div class="modal-info-item">
+                    <strong>⏱️ المدة:</strong> <span id="modalDuration">--</span>
+                </div>
+                <div class="modal-info-item">
+                    <strong>💰 السعر:</strong> <span id="modalPrice" style="color: #27ae60;">--</span>
+                </div>
+            </div>
+
+            <h4>✅ ماذا يشمل هذا العرض:</h4>
+            <ul id="modalIncludes" class="modal-includes"></ul>
+
+            <a href="booking.html" class="btn" style="width: 100%; text-align: center; margin-top: 20px;" onclick="closeServiceModal()">احجز هذه الخدمة الآن</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2026 حجوزاتي</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
